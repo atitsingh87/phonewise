@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A rule-based mobile recommendation expert system that finds phones based on your needs and budget.">
+<title>PhoneWise — Mobile Recommendation Expert System</title>
+<style>
+:root{--bg:#f5f7fb;--ink:#172033;--muted:#65718a;--brand:#635bdb;--brand2:#8b5cf6;--line:#e5e9f2;--card:#fff;--green:#16845b;--shadow:0 18px 50px rgba(35,44,80,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#171b38,#302b68 58%,#635bdb);color:white;padding:22px max(5vw,22px) 76px}
+nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between}.logo{font-size:1.25rem;font-weight:850;letter-spacing:-.5px}.logo span{color:#bdb8ff}.navtag{font-size:.82rem;color:#e1defe;border:1px solid #ffffff40;padding:7px 12px;border-radius:30px}
+.hero{max-width:1180px;margin:56px auto 0;display:grid;grid-template-columns:1fr;gap:40px;align-items:center}.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:2px;color:#c9c5ff;font-weight:800}.hero h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.04;letter-spacing:-2px;margin:14px 0}.hero p{color:#d9d8f4;max-width:620px;font-size:1.08rem}.hero-art{background:#ffffff12;border:1px solid #ffffff25;border-radius:28px;padding:24px;min-height:235px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.phone{width:115px;height:190px;border:5px solid #d9d8ff;border-radius:25px;background:linear-gradient(145deg,#b5aaff,#655bd5);box-shadow:0 18px 45px #080b2b80;position:relative;transform:rotate(-9deg)}.phone:before{content:"";position:absolute;top:7px;left:35px;width:38px;height:7px;border-radius:8px;background:#25234f}.phone:after{content:"✦";position:absolute;top:57px;left:31px;color:white;font-size:48px}.phone.two{transform:rotate(10deg) translate(28px,10px);background:linear-gradient(145deg,#b2f1df,#279b9c);border-color:#e0fff6}.spark{position:absolute;color:#fff;font-size:28px}.s1{top:28px;left:28px}.s2{bottom:25px;right:35px}
+main{max-width:1180px;margin:35px auto 70px;padding:0 22px;position:relative}.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px}.panel h2{font-size:1.35rem;margin:0 0 5px;letter-spacing:-.4px}.sub{color:var(--muted);font-size:.92rem;margin:0 0 24px}.step{display:flex;gap:10px;align-items:center;color:var(--brand);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}.step:before{content:"";height:2px;width:25px;background:var(--brand)}
+.field{margin:20px 0}.field label,.label{display:block;font-weight:750;font-size:.92rem;margin-bottom:9px}.options{display:flex;flex-wrap:wrap;gap:9px}.choice{border:1px solid var(--line);background:#fff;color:#344057;padding:10px 14px;border-radius:12px;cursor:pointer;font:inherit;font-size:.88rem;transition:.18s}.choice:hover{border-color:#aaa4ff}.choice.active{background:#eeedff;border-color:var(--brand);color:#443bb3;font-weight:750;box-shadow:0 0 0 2px #635bdb12}
+input[type=range]{width:100%;accent-color:var(--brand)}.rangehead{display:flex;justify-content:space-between;align-items:center}.budget{font-weight:850;color:var(--brand);font-size:1.05rem}.hint{font-size:.78rem;color:var(--muted);margin-top:5px}
+.primary{width:100%;border:0;border-radius:13px;padding:15px 18px;background:linear-gradient(100deg,var(--brand),var(--brand2));color:white;font-size:1rem;font-weight:800;cursor:pointer;margin-top:12px;box-shadow:0 10px 22px #635bdb35}.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.resultpanel{min-height:560px}.empty{height:450px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:20px}.emptyicon{font-size:3rem;background:#f0efff;width:90px;height:90px;border-radius:26px;display:grid;place-items:center;margin-bottom:16px}.empty strong{color:var(--ink);font-size:1.05rem}.resulttop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.badge{background:#e8f7f0;color:var(--green);padding:6px 10px;border-radius:30px;font-size:.75rem;font-weight:800}.phonecard{border:1px solid var(--line);border-radius:17px;padding:18px;margin:13px 0;background:linear-gradient(130deg,#fff,#fafaff)}.phonehead{display:flex;justify-content:space-between;gap:12px}.phonehead h3{margin:0;font-size:1.12rem}.rank{font-size:.75rem;color:var(--brand);font-weight:850}.price{font-size:1.2rem;font-weight:900;margin:5px 0 12px}.scoreline{height:7px;background:#eceefa;border-radius:10px;overflow:hidden}.scoreline span{display:block;height:100%;background:linear-gradient(90deg,#635bdb,#9b75ef);border-radius:10px}.scoretext{font-size:.75rem;color:var(--muted);margin-top:5px}.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.spec{background:#f5f6fb;padding:9px;border-radius:10px}.spec small{display:block;color:var(--muted);font-size:.68rem}.spec b{font-size:.82rem}.why{font-size:.83rem;color:#46516a;margin:8px 0 0}.pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 6px;flex-wrap:wrap}.pagebtn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:10px;font-weight:750;cursor:pointer}.pagebtn:disabled{opacity:.4;cursor:not-allowed}.pageinfo{font-size:.82rem;color:var(--muted);font-weight:700}.pagebtn:not(:disabled):hover{border-color:var(--brand);color:var(--brand)}
+.reasoning{margin-top:20px;padding:16px;background:#f5f4ff;border-radius:14px;border:1px solid #e7e4ff}.reasoning h3{font-size:.92rem;margin:0 0 8px}.reasoning ul{margin:0;padding-left:18px;color:#515b78;font-size:.82rem}.reasoning li{margin:5px 0}
+.info{max-width:1180px;margin:0 auto 70px;padding:0 22px}.infohead{text-align:center;margin-bottom:22px}.infohead h2{font-size:1.8rem;margin:0}.infohead p{color:var(--muted);margin:6px}.infogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.infocard{background:white;border:1px solid var(--line);padding:22px;border-radius:18px}.infocard .ico{font-size:1.5rem}.infocard h3{margin:10px 0 5px;font-size:1rem}.infocard p{margin:0;color:var(--muted);font-size:.87rem}
+footer{text-align:center;padding:25px;color:#7c8498;font-size:.8rem;border-top:1px solid var(--line)}footer b{color:#5148bd}
+.catalog-card{background:#fff;border:1px solid var(--line);padding:16px;border-radius:14px}.catalog-card h3{font-size:.98rem;margin:0 0 4px}.catalog-card p{font-size:.8rem;color:var(--muted);margin:4px 0}.catalog-price{font-weight:850;color:var(--brand)}@media(max-width:850px){.hero{grid-template-columns:1fr;margin-top:38px}.hero-art{display:none}.layout{grid-template-columns:1fr}.resultpanel{min-height:400px}.empty{height:300px}.infogrid{grid-template-columns:1fr}#catalogResults{grid-template-columns:1fr!important}}@media(max-width:480px){header{padding-bottom:65px}.hero h1{letter-spacing:-1px}.panel{padding:20px}.specs{grid-template-columns:repeat(2,1fr)}.navtag{font-size:.7rem}}
+</style>
+</head>
+<body>
+
+<main>
+ <div class="layout">
+  <section class="panel">
+   <div class="step">Personalise your search</div><h2>What are you looking for?</h2><p class="sub">Choose your preferences to start the expert system.</p>
+   <div class="field"><div class="rangehead"><label for="budget">Your maximum budget</label><span class="budget" id="budgetLabel">₹75,000</span></div><input id="budget" type="range" min="5000" max="250000" step="1000" value="75000"><div class="hint">Move the slider or enter an exact amount (₹5,000–₹2,50,000).</div><input id="exactBudget" type="number" min="5000" max="250000" step="500" value="75000" aria-label="Enter exact budget" style="width:100%;margin-top:10px;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit"></div>
+   <div class="field"><span class="label">Your primary use</span><div class="options" data-group="use"><button class="choice active" data-value="balanced">All-round use</button><button class="choice" data-value="gaming">Gaming</button><button class="choice" data-value="camera">Photography</button><button class="choice" data-value="battery">Battery life</button><button class="choice" data-value="work">Study & work</button></div></div>
+   <div class="field"><span class="label">What matters most?</span><div class="options" data-group="priority"><button class="choice active" data-value="performance">Performance</button><button class="choice" data-value="camera">Camera</button><button class="choice" data-value="battery">Battery</button><button class="choice" data-value="display">Display</button><button class="choice" data-value="value">Value for money</button></div></div>
+   <div class="field"><span class="label">Preferred brand</span><div class="options" data-group="brand"><button class="choice active" data-value="any">Any brand</button><button class="choice" data-value="Samsung">Samsung</button><button class="choice" data-value="OnePlus">OnePlus</button><button class="choice" data-value="Motorola">Motorola</button><button class="choice" data-value="Xiaomi">Xiaomi</button><button class="choice" data-value="iQOO">iQOO</button><button class="choice" data-value="Realme">Realme</button><button class="choice" data-value="POCO">POCO</button><button class="choice" data-value="Vivo">Vivo</button><button class="choice" data-value="OPPO">OPPO</button><button class="choice" data-value="Nothing">Nothing</button><button class="choice" data-value="Google">Google</button><button class="choice" data-value="Apple">Apple</button><button class="choice" data-value="Infinix">Infinix</button><button class="choice" data-value="Tecno">Tecno</button><button class="choice" data-value="Lava">Lava</button><button class="choice" data-value="Redmi">Redmi</button><button class="choice" data-value="Honor">HONOR</button><button class="choice" data-value="Huawei">Huawei</button><button class="choice" data-value="Asus">ASUS</button><button class="choice" data-value="Sony">Sony</button><button class="choice" data-value="Nokia">Nokia</button><button class="choice" data-value="HTC">HTC</button><button class="choice" data-value="LG">LG</button><button class="choice" data-value="Lenovo">Lenovo</button><button class="choice" data-value="Micromax">Micromax</button><button class="choice" data-value="Jio">Jio</button><button class="choice" data-value="itel">itel</button><button class="choice" data-value="HMD">HMD</button><button class="choice" data-value="Ai+">Ai+</button><button class="choice" data-value="Mivi">Mivi</button></div></div>
+   <div class="field"><span class="label">Battery preference</span><div class="options" data-group="battery"><button class="choice active" data-value="any">No preference</button><button class="choice" data-value="long">Long-lasting (5,000 mAh+)</button><button class="choice" data-value="normal">Standard</button></div></div>
+   <button class="primary" id="recommend">✦ Generate my recommendations</button>
+  </section>
+  <section class="panel resultpanel" id="results">
+   <div class="resulttop"><div><div class="step">Expert system output</div><h2>Recommended for you</h2></div><span class="badge">READY</span></div>
+   <div class="empty"><div class="emptyicon">📱</div><strong>Your recommendations will appear here</strong><p>Complete your preferences and click<br>“Generate my recommendations”.</p></div>
+  </section>
+ </div>
+</main>
+
+ <section class="info" id="catalogue">
+  <div class="infohead"><h2>Phone library</h2><p>Search current and older models by name, brand, chipset or specifications.</p></div>
+  <div class="panel">
+   <div class="field"><label for="phoneSearch">Search phones</label><input id="phoneSearch" type="search" placeholder="e.g. iPhone 13, Galaxy S series, Snapdragon..." style="width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font:inherit"></div>
+   <div class="options" id="catalogBrands"></div>
+   <div class="rangehead" style="margin:18px 0 10px"><span class="hint" id="catalogCount">Loading phone library…</span><select id="catalogSort" style="padding:9px;border:1px solid var(--line);border-radius:9px"><option value="name">Name A–Z</option><option value="priceLow">Price: low to high</option><option value="priceHigh">Price: high to low</option><option value="newest">Recently added first</option></select></div>
+   <div id="catalogResults" class="infogrid" style="grid-template-columns:repeat(2,1fr)"></div>
+   <div class="pagination"><button class="pagebtn" id="catalogPrev">← Previous</button><span class="pageinfo" id="catalogPage"></span><button class="pagebtn" id="catalogNext">Next →</button></div>
+  </div>
+ </section>
+<section class="info">
+ <div class="infohead"><h2>How the expert system works</h2><p>Transparent reasoning—not a random list of phones.</p></div>
+ <div class="infogrid">
+  <article class="infocard"><div class="ico">🧠</div><h3>1. Knowledge base</h3><p>A sample database stores phone attributes such as price, processor class, camera quality, battery capacity and display quality.</p></article>
+  <article class="infocard"><div class="ico">⚙️</div><h3>2. Rule-based inference</h3><p>IF–THEN rules compare your needs with phone attributes. A scoring engine ranks phones that satisfy your conditions.</p></article>
+  <article class="infocard"><div class="ico">💡</div><h3>3. Explainable result</h3><p>The system displays ranked recommendations and the rules that contributed to each match, so the result is understandable.</p></article>
+ </div>
+</section>
+<footer><b>PhoneWise</b> · Academic demonstration of an Expert System using Rule-Based Reasoning<br>Curated catalogue of 170+ selected recent and discontinued models; it is not every phone ever made. Prices/specifications are indicative and may vary by variant, seller and date. Verify before purchasing.</footer>
+<script>
+const phones=[
+ {name:"Samsung Galaxy A35",brand:"Samsung",price:27999,processor:7,camera:8,battery:5000,display:9,storage:"8 GB / 128 GB",chip:"Exynos 1380",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+ {name:"Samsung Galaxy M34",brand:"Samsung",price:16999,processor:6,camera:7,battery:6000,display:8,storage:"6 GB / 128 GB",chip:"Exynos 1280",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+ {name:"Samsung Galaxy S23 FE",brand:"Samsung",price:39999,processor:9,camera:9,battery:4500,display:9,storage:"8 GB / 128 GB",chip:"Exynos 2200",cameraText:"50 MP OIS",displayText:"120 Hz Dynamic AMOLED"},
+ {name:"OnePlus Nord CE 4",brand:"OnePlus",price:24999,processor:8,camera:7,battery:5500,display:8,storage:"8 GB / 128 GB",chip:"Snapdragon 7 Gen 3",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+ {name:"OnePlus 12R",brand:"OnePlus",price:39999,processor:10,camera:8,battery:5500,display:10,storage:"8 GB / 128 GB",chip:"Snapdragon 8 Gen 2",cameraText:"50 MP OIS",displayText:"120 Hz LTPO AMOLED"},
+ {name:"Motorola Edge 50 Fusion",brand:"Motorola",price:22999,processor:7,camera:8,battery:5000,display:9,storage:"8 GB / 128 GB",chip:"Snapdragon 7s Gen 2",cameraText:"50 MP OIS",displayText:"144 Hz pOLED"},
+ {name:"Motorola G84",brand:"Motorola",price:18999,processor:6,camera:7,battery:5000,display:8,storage:"12 GB / 256 GB",chip:"Snapdragon 695",cameraText:"50 MP OIS",displayText:"120 Hz pOLED"},
+ {name:"Motorola Edge 50 Pro",brand:"Motorola",price:31999,processor:8,camera:9,battery:4500,display:9,storage:"8 GB / 256 GB",chip:"Snapdragon 7 Gen 3",cameraText:"50 MP OIS",displayText:"144 Hz pOLED"},
+ {name:"iQOO Z9",brand:"iQOO",price:19999,processor:8,camera:7,battery:5000,display:8,storage:"8 GB / 128 GB",chip:"Dimensity 7200",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+ {name:"iQOO Neo 9 Pro",brand:"iQOO",price:36999,processor:10,camera:8,battery:5160,display:9,storage:"8 GB / 256 GB",chip:"Snapdragon 8 Gen 2",cameraText:"50 MP OIS",displayText:"144 Hz AMOLED"},
+ {name:"Xiaomi Redmi Note 13 Pro",brand:"Xiaomi",price:25999,processor:7,camera:9,battery:5100,display:9,storage:"8 GB / 128 GB",chip:"Snapdragon 7s Gen 2",cameraText:"200 MP OIS",displayText:"120 Hz AMOLED"},
+ {name:"Xiaomi 14 Civi",brand:"Xiaomi",price:42999,processor:9,camera:9,battery:4700,display:9,storage:"8 GB / 256 GB",chip:"Snapdragon 8s Gen 3",cameraText:"Leica 50 MP",displayText:"120 Hz AMOLED"},
+ {name:"Realme 12 Pro+",brand:"Realme",price:29999,processor:7,camera:9,battery:5000,display:8,storage:"8 GB / 128 GB",chip:"Snapdragon 7s Gen 2",cameraText:"Periscope 64 MP",displayText:"120 Hz AMOLED"},
+ {name:"Realme GT 6T",brand:"Realme",price:32999,processor:9,camera:7,battery:5500,display:9,storage:"8 GB / 128 GB",chip:"Snapdragon 7+ Gen 3",cameraText:"50 MP OIS",displayText:"120 Hz LTPO AMOLED"},
+ {name:"POCO X6 Pro",brand:"POCO",price:26999,processor:10,camera:7,battery:5000,display:9,storage:"8 GB / 256 GB",chip:"Dimensity 8300 Ultra",cameraText:"64 MP OIS",displayText:"120 Hz AMOLED"},
+ {name:"POCO F6",brand:"POCO",price:29999,processor:10,camera:7,battery:5000,display:9,storage:"8 GB / 256 GB",chip:"Snapdragon 8s Gen 3",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+ {name:"Vivo V30",brand:"Vivo",price:33999,processor:8,camera:9,battery:5000,display:9,storage:"8 GB / 128 GB",chip:"Snapdragon 7 Gen 3",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+ {name:"OPPO Reno 11",brand:"OPPO",price:29999,processor:7,camera:9,battery:5000,display:9,storage:"8 GB / 128 GB",chip:"Dimensity 7050",cameraText:"50 MP portrait camera",displayText:"120 Hz AMOLED"},
+ {name:"Nothing Phone (2a)",brand:"Nothing",price:23999,processor:7,camera:8,battery:5000,display:9,storage:"8 GB / 128 GB",chip:"Dimensity 7200 Pro",cameraText:"50 MP dual camera",displayText:"120 Hz AMOLED"},
+ {name:"Google Pixel 7a",brand:"Google",price:37999,processor:8,camera:10,battery:4385,display:7,storage:"8 GB / 128 GB",chip:"Google Tensor G2",cameraText:"64 MP computational photography",displayText:"90 Hz OLED"},
+ {name:"Apple iPhone 13",brand:"Apple",price:49900,processor:9,camera:9,battery:3240,display:8,storage:"128 GB",chip:"A15 Bionic",cameraText:"Dual 12 MP",displayText:"Super Retina XDR OLED"},
+ {name:"Apple iPhone 14",brand:"Apple",price:59900,processor:9,camera:9,battery:3279,display:8,storage:"128 GB",chip:"A15 Bionic",cameraText:"Dual 12 MP",displayText:"Super Retina XDR OLED"},
+ {name:"Samsung Galaxy F15 5G",brand:"Samsung",price:14999,processor:6,camera:7,battery:6000,display:7,storage:"4 GB / 128 GB",chip:"Dimensity 6100+",cameraText:"50 MP triple camera",displayText:"90 Hz Super AMOLED"},
+ {name:"Samsung Galaxy M15 5G",brand:"Samsung",price:13999,processor:6,camera:7,battery:6000,display:7,storage:"4 GB / 128 GB",chip:"Dimensity 6100+",cameraText:"50 MP triple camera",displayText:"90 Hz Super AMOLED"},
+ {name:"Redmi 13 5G",brand:"Xiaomi",price:13999,processor:6,camera:6,battery:5030,display:7,storage:"6 GB / 128 GB",chip:"Snapdragon 4 Gen 2",cameraText:"108 MP",displayText:"120 Hz LCD"},
+ {name:"POCO M6 Plus 5G",brand:"POCO",price:12999,processor:6,camera:6,battery:5030,display:7,storage:"6 GB / 128 GB",chip:"Snapdragon 4 Gen 2",cameraText:"108 MP",displayText:"120 Hz LCD"},
+ {name:"Moto G34 5G",brand:"Motorola",price:11999,processor:6,camera:6,battery:5000,display:6,storage:"8 GB / 128 GB",chip:"Snapdragon 695",cameraText:"50 MP",displayText:"120 Hz LCD"},
+ {name:"Realme Narzo 70x 5G",brand:"Realme",price:11999,processor:6,camera:6,battery:5000,display:6,storage:"6 GB / 128 GB",chip:"Dimensity 6100+",cameraText:"50 MP",displayText:"120 Hz LCD"},
+ {name:"iQOO Z9x 5G",brand:"iQOO",price:14999,processor:7,camera:6,battery:6000,display:6,storage:"6 GB / 128 GB",chip:"Snapdragon 6 Gen 1",cameraText:"50 MP",displayText:"120 Hz LCD"},
+ {name:"Infinix Note 40 5G",brand:"Infinix",price:15999,processor:6,camera:7,battery:5000,display:8,storage:"8 GB / 256 GB",chip:"Dimensity 7020",cameraText:"108 MP",displayText:"120 Hz AMOLED"},
+ {name:"Tecno Pova 6 Pro 5G",brand:"Tecno",price:17999,processor:6,camera:6,battery:6000,display:8,storage:"8 GB / 256 GB",chip:"Dimensity 6080",cameraText:"108 MP",displayText:"120 Hz AMOLED"},
+ {name:"Lava Blaze Curve 5G",brand:"Lava",price:17999,processor:7,camera:7,battery:5000,display:8,storage:"8 GB / 128 GB",chip:"Dimensity 7050",cameraText:"64 MP",displayText:"120 Hz AMOLED"},
+ {name:"Infinix Smart 8",brand:"Infinix",price:7999,processor:4,camera:4,battery:5000,display:5,storage:"4 GB / 64 GB",chip:"Unisoc T606",cameraText:"13 MP",displayText:"90 Hz LCD"},
+ {name:"Tecno Spark 20",brand:"Tecno",price:8999,processor:4,camera:5,battery:5000,display:5,storage:"8 GB / 128 GB",chip:"Helio G85",cameraText:"50 MP",displayText:"90 Hz LCD"},
+ {name:"Lava Yuva 3 Pro",brand:"Lava",price:8999,processor:4,camera:4,battery:5e3,display:5,storage:"8 GB / 128 GB",chip:"Unisoc T616",cameraText:"50 MP",displayText:"90 Hz LCD"},
+ {name:"Redmi A3",brand:"Xiaomi",price:7299,processor:3,camera:3,battery:5000,display:4,storage:"3 GB / 64 GB",chip:"Helio G36",cameraText:"8 MP",displayText:"90 Hz LCD"},
+ {name:"POCO C65",brand:"POCO",price:7499,processor:3,camera:4,battery:5000,display:4,storage:"4 GB / 128 GB",chip:"Helio G85",cameraText:"50 MP",displayText:"90 Hz LCD"},
+ {name:"Google Pixel 9 Pro XL",brand:"Google",price:124999,processor:10,camera:10,battery:5060,display:10,storage:"16 GB / 256 GB",chip:"Google Tensor G4",cameraText:"50 MP triple camera",displayText:"120 Hz LTPO OLED"},
+ {name:"Google Pixel 10 Pro XL",brand:"Google",price:139999,processor:10,camera:10,battery:5200,display:10,storage:"16 GB / 256 GB",chip:"Google Tensor G5",cameraText:"50 MP triple camera",displayText:"120 Hz LTPO OLED"},
+ {name:"Apple iPhone 16 Pro",brand:"Apple",price:129900,processor:10,camera:10,battery:3582,display:10,storage:"256 GB",chip:"A18 Pro",cameraText:"48 MP Pro camera system",displayText:"120 Hz ProMotion OLED"},
+ {name:"Apple iPhone 16 Pro Max",brand:"Apple",price:144900,processor:10,camera:10,battery:4685,display:10,storage:"256 GB",chip:"A18 Pro",cameraText:"48 MP Pro camera system",displayText:"120 Hz ProMotion OLED"},
+ {name:"Apple iPhone 17 Pro",brand:"Apple",price:134900,processor:10,camera:10,battery:3988,display:10,storage:"256 GB",chip:"A19 Pro",cameraText:"48 MP Pro camera system",displayText:"120 Hz ProMotion OLED"},
+ {name:"Apple iPhone 17 Pro Max",brand:"Apple",price:149900,processor:10,camera:10,battery:4823,display:10,storage:"256 GB",chip:"A19 Pro",cameraText:"48 MP Pro camera system",displayText:"120 Hz ProMotion OLED"},
+  {name:"Galaxy S24 Ultra",brand:"Samsung",price:129999,processor:10,camera:10,battery:5000,display:10,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Gen 3",cameraText:"200 MP quad camera",displayText:"120 Hz Dynamic AMOLED 2X"},
+  {name:"Galaxy S24+",brand:"Samsung",price:99999,processor:10,camera:9,battery:4900,display:10,storage:"12 GB / 256 GB",chip:"Exynos 2400",cameraText:"50 MP triple camera",displayText:"120 Hz Dynamic AMOLED 2X"},
+  {name:"Galaxy S24",brand:"Samsung",price:79999,processor:9,camera:9,battery:4000,display:10,storage:"8 GB / 128 GB",chip:"Exynos 2400",cameraText:"50 MP triple camera",displayText:"120 Hz Dynamic AMOLED 2X"},
+  {name:"Galaxy S25 Ultra",brand:"Samsung",price:129999,processor:10,camera:10,battery:5000,display:10,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Elite",cameraText:"200 MP quad camera",displayText:"120 Hz Dynamic AMOLED 2X"},
+  {name:"Galaxy S25+",brand:"Samsung",price:99999,processor:10,camera:9,battery:4900,display:10,storage:"12 GB / 256 GB",chip:"Exynos 2500",cameraText:"50 MP triple camera",displayText:"120 Hz Dynamic AMOLED 2X"},
+  {name:"Galaxy S25",brand:"Samsung",price:80999,processor:10,camera:9,battery:4000,display:10,storage:"12 GB / 128 GB",chip:"Snapdragon 8 Elite",cameraText:"50 MP triple camera",displayText:"120 Hz Dynamic AMOLED 2X"},
+  {name:"Galaxy S25 Edge",brand:"Samsung",price:109999,processor:10,camera:9,battery:3900,display:10,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Elite",cameraText:"200 MP dual camera",displayText:"120 Hz AMOLED"},
+  {name:"Galaxy S25 FE",brand:"Samsung",price:59999,processor:9,camera:9,battery:4900,display:9,storage:"8 GB / 128 GB",chip:"Exynos 2400",cameraText:"50 MP triple camera",displayText:"120 Hz Dynamic AMOLED"},
+  {name:"Galaxy Z Fold6",brand:"Samsung",price:164999,processor:10,camera:9,battery:4400,display:10,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Gen 3",cameraText:"50 MP triple camera",displayText:"120 Hz Foldable AMOLED"},
+  {name:"Galaxy Z Flip6",brand:"Samsung",price:109999,processor:9,camera:9,battery:4000,display:10,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Gen 3",cameraText:"50 MP dual camera",displayText:"120 Hz Foldable AMOLED"},
+  {name:"Galaxy A55 5G",brand:"Samsung",price:39999,processor:7,camera:8,battery:5000,display:9,storage:"8 GB / 128 GB",chip:"Exynos 1480",cameraText:"50 MP OIS triple camera",displayText:"120 Hz Super AMOLED"},
+  {name:"Galaxy A56 5G",brand:"Samsung",price:41999,processor:8,camera:8,battery:5000,display:9,storage:"8 GB / 128 GB",chip:"Exynos 1580",cameraText:"50 MP OIS triple camera",displayText:"120 Hz Super AMOLED"},
+  {name:"Galaxy A36 5G",brand:"Samsung",price:32999,processor:7,camera:8,battery:5000,display:9,storage:"8 GB / 128 GB",chip:"Snapdragon 6 Gen 3",cameraText:"50 MP OIS triple camera",displayText:"120 Hz Super AMOLED"},
+  {name:"Galaxy A26 5G",brand:"Samsung",price:24999,processor:6,camera:7,battery:5000,display:8,storage:"8 GB / 128 GB",chip:"Exynos 1380",cameraText:"50 MP OIS triple camera",displayText:"120 Hz Super AMOLED"},
+  {name:"Galaxy M55 5G",brand:"Samsung",price:26999,processor:7,camera:8,battery:5000,display:8,storage:"8 GB / 128 GB",chip:"Snapdragon 7 Gen 1",cameraText:"50 MP OIS",displayText:"120 Hz Super AMOLED"},
+  {name:"Galaxy M56 5G",brand:"Samsung",price:27999,processor:7,camera:8,battery:5000,display:9,storage:"8 GB / 128 GB",chip:"Exynos 1480",cameraText:"50 MP OIS",displayText:"120 Hz Super AMOLED"},
+  {name:"Galaxy S23 Ultra",brand:"Samsung",price:124999,processor:10,camera:10,battery:5000,display:10,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Gen 2",cameraText:"200 MP quad camera",displayText:"120 Hz Dynamic AMOLED 2X"},
+  {name:"Galaxy S22 Ultra",brand:"Samsung",price:109999,processor:9,camera:10,battery:5000,display:10,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Gen 1",cameraText:"108 MP quad camera",displayText:"120 Hz Dynamic AMOLED 2X"},
+  {name:"Galaxy S21 FE",brand:"Samsung",price:49999,processor:8,camera:8,battery:4500,display:9,storage:"8 GB / 128 GB",chip:"Exynos 2100",cameraText:"12 MP triple camera",displayText:"120 Hz Dynamic AMOLED"},
+  {name:"Galaxy A54 5G",brand:"Samsung",price:38999,processor:7,camera:8,battery:5000,display:9,storage:"8 GB / 128 GB",chip:"Exynos 1380",cameraText:"50 MP OIS",displayText:"120 Hz Super AMOLED"},
+  {name:"Galaxy A34 5G",brand:"Samsung",price:30999,processor:7,camera:7,battery:5000,display:8,storage:"8 GB / 128 GB",chip:"Dimensity 1080",cameraText:"48 MP OIS",displayText:"120 Hz Super AMOLED"},
+  {name:"Galaxy M33 5G",brand:"Samsung",price:24999,processor:6,camera:6,battery:6000,display:7,storage:"6 GB / 128 GB",chip:"Exynos 1280",cameraText:"50 MP quad camera",displayText:"120 Hz LCD"},
+  {name:"Galaxy M32",brand:"Samsung",price:14999,processor:5,camera:7,battery:6000,display:8,storage:"6 GB / 128 GB",chip:"Helio G80",cameraText:"64 MP quad camera",displayText:"90 Hz Super AMOLED"},
+  {name:"iPhone 17",brand:"Apple",price:82900,processor:10,camera:9,battery:3692,display:10,storage:"256 GB",chip:"A19",cameraText:"48 MP dual camera",displayText:"120 Hz Super Retina XDR"},
+  {name:"iPhone 17 Air",brand:"Apple",price:99900,processor:10,camera:9,battery:3149,display:10,storage:"256 GB",chip:"A19 Pro",cameraText:"48 MP camera",displayText:"120 Hz Super Retina XDR"},
+  {name:"iPhone 17 Pro Max",brand:"Apple",price:149900,processor:10,camera:10,battery:5088,display:10,storage:"256 GB",chip:"A19 Pro",cameraText:"48 MP Pro camera system",displayText:"120 Hz ProMotion OLED"},
+  {name:"iPhone 16",brand:"Apple",price:69900,processor:10,camera:9,battery:3561,display:9,storage:"128 GB",chip:"A18",cameraText:"48 MP dual camera",displayText:"60 Hz Super Retina XDR"},
+  {name:"iPhone 16 Plus",brand:"Apple",price:79900,processor:10,camera:9,battery:4674,display:9,storage:"128 GB",chip:"A18",cameraText:"48 MP dual camera",displayText:"60 Hz Super Retina XDR"},
+  {name:"iPhone 16e",brand:"Apple",price:59900,processor:9,camera:8,battery:4005,display:8,storage:"128 GB",chip:"A18",cameraText:"48 MP Fusion camera",displayText:"60 Hz OLED"},
+  {name:"iPhone 15 Pro Max",brand:"Apple",price:134900,processor:10,camera:10,battery:4422,display:10,storage:"256 GB",chip:"A17 Pro",cameraText:"48 MP Pro camera system",displayText:"120 Hz ProMotion OLED"},
+  {name:"iPhone 15",brand:"Apple",price:69900,processor:9,camera:9,battery:3349,display:9,storage:"128 GB",chip:"A16 Bionic",cameraText:"48 MP dual camera",displayText:"60 Hz Super Retina XDR"},
+  {name:"iPhone 14 Pro",brand:"Apple",price:129900,processor:9,camera:10,battery:3200,display:10,storage:"128 GB",chip:"A16 Bionic",cameraText:"48 MP triple camera",displayText:"120 Hz ProMotion OLED"},
+  {name:"iPhone 12",brand:"Apple",price:59900,processor:8,camera:8,battery:2815,display:8,storage:"64 GB",chip:"A14 Bionic",cameraText:"12 MP dual camera",displayText:"60 Hz OLED"},
+  {name:"iPhone 11",brand:"Apple",price:49900,processor:7,camera:8,battery:3110,display:7,storage:"64 GB",chip:"A13 Bionic",cameraText:"12 MP dual camera",displayText:"60 Hz LCD"},
+  {name:"Redmi Note 14 Pro+ 5G",brand:"Redmi",price:32999,processor:9,camera:9,battery:6200,display:9,storage:"8 GB / 256 GB",chip:"Snapdragon 7s Gen 3",cameraText:"50 MP OIS triple camera",displayText:"120 Hz AMOLED"},
+  {name:"Redmi Note 14 Pro 5G",brand:"Redmi",price:25999,processor:8,camera:9,battery:5500,display:9,storage:"8 GB / 128 GB",chip:"Dimensity 7300 Ultra",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"Redmi Note 14 5G",brand:"Redmi",price:17999,processor:7,camera:7,battery:5110,display:8,storage:"8 GB / 128 GB",chip:"Dimensity 7025 Ultra",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"Redmi Note 13 5G",brand:"Redmi",price:17999,processor:6,camera:7,battery:5000,display:8,storage:"6 GB / 128 GB",chip:"Dimensity 6080",cameraText:"108 MP",displayText:"120 Hz AMOLED"},
+  {name:"Redmi Note 12 Pro+ 5G",brand:"Redmi",price:29999,processor:7,camera:9,battery:4980,display:9,storage:"8 GB / 256 GB",chip:"Dimensity 1080",cameraText:"200 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"Redmi Note 11 Pro+ 5G",brand:"Redmi",price:20999,processor:6,camera:8,battery:4500,display:8,storage:"6 GB / 128 GB",chip:"Snapdragon 695",cameraText:"108 MP",displayText:"120 Hz AMOLED"},
+  {name:"Redmi 12 5G",brand:"Redmi",price:11999,processor:5,camera:6,battery:5000,display:7,storage:"4 GB / 128 GB",chip:"Snapdragon 4 Gen 2",cameraText:"50 MP",displayText:"90 Hz LCD"},
+  {name:"Redmi 10 Prime",brand:"Redmi",price:12999,processor:4,camera:6,battery:6000,display:6,storage:"4 GB / 64 GB",chip:"Helio G88",cameraText:"50 MP",displayText:"90 Hz LCD"},
+  {name:"Xiaomi 14 Ultra",brand:"Xiaomi",price:99999,processor:10,camera:10,battery:5000,display:10,storage:"16 GB / 512 GB",chip:"Snapdragon 8 Gen 3",cameraText:"Leica 50 MP quad camera",displayText:"120 Hz LTPO AMOLED"},
+  {name:"Xiaomi 15",brand:"Xiaomi",price:64999,processor:10,camera:9,battery:5240,display:10,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Elite",cameraText:"Leica 50 MP triple camera",displayText:"120 Hz LTPO AMOLED"},
+  {name:"Xiaomi 15 Ultra",brand:"Xiaomi",price:109999,processor:10,camera:10,battery:5410,display:10,storage:"16 GB / 512 GB",chip:"Snapdragon 8 Elite",cameraText:"Leica 50 MP quad camera",displayText:"120 Hz LTPO AMOLED"},
+  {name:"OnePlus 13",brand:"OnePlus",price:69999,processor:10,camera:10,battery:6000,display:10,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Elite",cameraText:"Hasselblad 50 MP triple camera",displayText:"120 Hz LTPO AMOLED"},
+  {name:"OnePlus 13R",brand:"OnePlus",price:42999,processor:9,camera:9,battery:6000,display:9,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Gen 3",cameraText:"50 MP triple camera",displayText:"120 Hz AMOLED"},
+  {name:"OnePlus 12",brand:"OnePlus",price:64999,processor:10,camera:10,battery:5400,display:10,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Gen 3",cameraText:"Hasselblad 50 MP triple camera",displayText:"120 Hz LTPO AMOLED"},
+  {name:"OnePlus Nord 4",brand:"OnePlus",price:29999,processor:8,camera:8,battery:5500,display:9,storage:"8 GB / 128 GB",chip:"Snapdragon 7+ Gen 3",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"OnePlus Nord 5",brand:"OnePlus",price:31999,processor:9,camera:8,battery:6800,display:9,storage:"8 GB / 256 GB",chip:"Snapdragon 8s Gen 3",cameraText:"50 MP OIS",displayText:"144 Hz AMOLED"},
+  {name:"OnePlus Nord CE5",brand:"OnePlus",price:24999,processor:8,camera:7,battery:7100,display:8,storage:"8 GB / 128 GB",chip:"Dimensity 8350 Apex",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"OnePlus 11",brand:"OnePlus",price:56999,processor:9,camera:9,battery:5000,display:9,storage:"8 GB / 128 GB",chip:"Snapdragon 8 Gen 2",cameraText:"Hasselblad 50 MP triple camera",displayText:"120 Hz LTPO AMOLED"},
+  {name:"OnePlus 10 Pro",brand:"OnePlus",price:66999,processor:9,camera:9,battery:5000,display:9,storage:"8 GB / 128 GB",chip:"Snapdragon 8 Gen 1",cameraText:"Hasselblad 48 MP triple camera",displayText:"120 Hz LTPO AMOLED"},
+  {name:"POCO F7",brand:"POCO",price:31999,processor:10,camera:8,battery:7550,display:9,storage:"12 GB / 256 GB",chip:"Snapdragon 8s Gen 4",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"POCO X7 Pro",brand:"POCO",price:27999,processor:10,camera:8,battery:6550,display:9,storage:"8 GB / 256 GB",chip:"Dimensity 8400 Ultra",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"POCO X7",brand:"POCO",price:21999,processor:8,camera:7,battery:5500,display:9,storage:"8 GB / 256 GB",chip:"Dimensity 7300 Ultra",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"POCO F5",brand:"POCO",price:29999,processor:9,camera:7,battery:5000,display:8,storage:"8 GB / 256 GB",chip:"Snapdragon 7+ Gen 2",cameraText:"64 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"POCO X5 Pro",brand:"POCO",price:22999,processor:7,camera:7,battery:5000,display:8,storage:"6 GB / 128 GB",chip:"Snapdragon 778G",cameraText:"108 MP",displayText:"120 Hz AMOLED"},
+  {name:"POCO M7 Pro 5G",brand:"POCO",price:14999,processor:7,camera:7,battery:5110,display:8,storage:"6 GB / 128 GB",chip:"Dimensity 7025 Ultra",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"POCO C75",brand:"POCO",price:8999,processor:4,camera:5,battery:5160,display:6,storage:"4 GB / 64 GB",chip:"Helio G81 Ultra",cameraText:"50 MP",displayText:"120 Hz LCD"},
+  {name:"Realme GT 7 Pro",brand:"Realme",price:59999,processor:10,camera:9,battery:5800,display:10,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Elite",cameraText:"50 MP triple camera",displayText:"120 Hz LTPO AMOLED"},
+  {name:"Realme GT 7",brand:"Realme",price:39999,processor:10,camera:8,battery:7000,display:9,storage:"12 GB / 256 GB",chip:"Dimensity 9400e",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"Realme GT 6",brand:"Realme",price:40999,processor:9,camera:8,battery:5500,display:9,storage:"8 GB / 256 GB",chip:"Snapdragon 8s Gen 3",cameraText:"50 MP OIS",displayText:"120 Hz LTPO AMOLED"},
+  {name:"Realme 14 Pro+ 5G",brand:"Realme",price:29999,processor:8,camera:9,battery:6000,display:9,storage:"8 GB / 256 GB",chip:"Snapdragon 7s Gen 3",cameraText:"50 MP periscope OIS",displayText:"120 Hz AMOLED"},
+  {name:"Realme 14 Pro 5G",brand:"Realme",price:24999,processor:7,camera:8,battery:6000,display:9,storage:"8 GB / 128 GB",chip:"Dimensity 7300 Energy",cameraText:"50 MP OIS",displayText:"120 Hz OLED"},
+  {name:"Realme 13 Pro+ 5G",brand:"Realme",price:32999,processor:8,camera:9,battery:5200,display:9,storage:"8 GB / 256 GB",chip:"Snapdragon 7s Gen 2",cameraText:"50 MP periscope OIS",displayText:"120 Hz AMOLED"},
+  {name:"Realme 11 Pro+ 5G",brand:"Realme",price:27999,processor:7,camera:9,battery:5000,display:9,storage:"8 GB / 256 GB",chip:"Dimensity 7050",cameraText:"200 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"Vivo X200 Pro",brand:"Vivo",price:94999,processor:10,camera:10,battery:6000,display:10,storage:"16 GB / 512 GB",chip:"Dimensity 9400",cameraText:"Zeiss 50 MP triple camera",displayText:"120 Hz LTPO AMOLED"},
+  {name:"Vivo X200",brand:"Vivo",price:65999,processor:10,camera:9,battery:5800,display:10,storage:"12 GB / 256 GB",chip:"Dimensity 9400",cameraText:"Zeiss 50 MP triple camera",displayText:"120 Hz LTPO AMOLED"},
+  {name:"Vivo V50",brand:"Vivo",price:34999,processor:8,camera:9,battery:6000,display:9,storage:"8 GB / 128 GB",chip:"Snapdragon 7 Gen 3",cameraText:"Zeiss 50 MP dual camera",displayText:"120 Hz AMOLED"},
+  {name:"Vivo V40 Pro",brand:"Vivo",price:49999,processor:9,camera:9,battery:5500,display:9,storage:"8 GB / 256 GB",chip:"Dimensity 9200+",cameraText:"Zeiss 50 MP triple camera",displayText:"120 Hz AMOLED"},
+  {name:"Vivo T3 Ultra",brand:"Vivo",price:31999,processor:8,camera:8,battery:5500,display:9,storage:"8 GB / 128 GB",chip:"Dimensity 9200+",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"iQOO 13",brand:"iQOO",price:54999,processor:10,camera:9,battery:6000,display:10,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Elite",cameraText:"50 MP triple camera",displayText:"144 Hz LTPO AMOLED"},
+  {name:"iQOO Neo 10",brand:"iQOO",price:31999,processor:10,camera:8,battery:7000,display:9,storage:"8 GB / 256 GB",chip:"Snapdragon 8s Gen 4",cameraText:"50 MP OIS",displayText:"144 Hz AMOLED"},
+  {name:"iQOO Neo 9 Pro",brand:"iQOO",price:36999,processor:10,camera:8,battery:5160,display:9,storage:"8 GB / 256 GB",chip:"Snapdragon 8 Gen 2",cameraText:"50 MP OIS",displayText:"144 Hz AMOLED"},
+  {name:"iQOO Z10",brand:"iQOO",price:21999,processor:8,camera:7,battery:7300,display:8,storage:"8 GB / 128 GB",chip:"Snapdragon 7s Gen 3",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"OPPO Find X8 Pro",brand:"OPPO",price:99999,processor:10,camera:10,battery:5910,display:10,storage:"16 GB / 512 GB",chip:"Dimensity 9400",cameraText:"Hasselblad 50 MP quad camera",displayText:"120 Hz LTPO AMOLED"},
+  {name:"OPPO Reno 13 Pro",brand:"OPPO",price:49999,processor:8,camera:9,battery:5800,display:9,storage:"12 GB / 256 GB",chip:"Dimensity 8350",cameraText:"50 MP triple camera",displayText:"120 Hz AMOLED"},
+  {name:"OPPO Reno 14 Pro",brand:"OPPO",price:49999,processor:9,camera:9,battery:6200,display:9,storage:"12 GB / 256 GB",chip:"Dimensity 8450",cameraText:"50 MP triple camera",displayText:"120 Hz AMOLED"},
+  {name:"OPPO F27 Pro+",brand:"OPPO",price:27999,processor:7,camera:7,battery:5000,display:8,storage:"8 GB / 128 GB",chip:"Dimensity 7050",cameraText:"64 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"Nothing Phone (3)",brand:"Nothing",price:79999,processor:10,camera:9,battery:5150,display:10,storage:"12 GB / 256 GB",chip:"Snapdragon 8s Gen 4",cameraText:"50 MP triple camera",displayText:"120 Hz AMOLED"},
+  {name:"Nothing Phone (3a) Pro",brand:"Nothing",price:32999,processor:8,camera:9,battery:5000,display:9,storage:"8 GB / 128 GB",chip:"Snapdragon 7s Gen 3",cameraText:"50 MP periscope camera",displayText:"120 Hz AMOLED"},
+  {name:"Nothing Phone (3a)",brand:"Nothing",price:24999,processor:8,camera:8,battery:5000,display:9,storage:"8 GB / 128 GB",chip:"Snapdragon 7s Gen 3",cameraText:"50 MP dual camera",displayText:"120 Hz AMOLED"},
+  {name:"Nothing Phone (1)",brand:"Nothing",price:32999,processor:6,camera:7,battery:4500,display:8,storage:"8 GB / 128 GB",chip:"Snapdragon 778G+",cameraText:"50 MP dual camera",displayText:"120 Hz OLED"},
+  {name:"Google Pixel 9 Pro",brand:"Google",price:109999,processor:9,camera:10,battery:4700,display:10,storage:"16 GB / 256 GB",chip:"Tensor G4",cameraText:"50 MP triple camera",displayText:"120 Hz LTPO OLED"},
+  {name:"Google Pixel 9",brand:"Google",price:79999,processor:9,camera:10,battery:4700,display:9,storage:"12 GB / 128 GB",chip:"Tensor G4",cameraText:"50 MP dual camera",displayText:"120 Hz OLED"},
+  {name:"Google Pixel 8 Pro",brand:"Google",price:106999,processor:9,camera:10,battery:5050,display:10,storage:"12 GB / 128 GB",chip:"Tensor G3",cameraText:"50 MP triple camera",displayText:"120 Hz LTPO OLED"},
+  {name:"Google Pixel 8a",brand:"Google",price:52999,processor:8,camera:9,battery:4492,display:8,storage:"8 GB / 128 GB",chip:"Tensor G3",cameraText:"64 MP OIS",displayText:"120 Hz OLED"},
+  {name:"Google Pixel 7 Pro",brand:"Google",price:84999,processor:8,camera:10,battery:5000,display:9,storage:"12 GB / 128 GB",chip:"Tensor G2",cameraText:"50 MP triple camera",displayText:"120 Hz LTPO OLED"},
+  {name:"Motorola Edge 60 Pro",brand:"Motorola",price:29999,processor:9,camera:9,battery:6000,display:9,storage:"8 GB / 256 GB",chip:"Dimensity 8350 Extreme",cameraText:"50 MP triple camera",displayText:"120 Hz pOLED"},
+  {name:"Motorola Edge 60 Fusion",brand:"Motorola",price:22999,processor:8,camera:8,battery:5500,display:9,storage:"8 GB / 256 GB",chip:"Dimensity 7400",cameraText:"50 MP OIS",displayText:"120 Hz pOLED"},
+  {name:"Motorola Edge 50 Ultra",brand:"Motorola",price:59999,processor:9,camera:9,battery:4500,display:10,storage:"12 GB / 512 GB",chip:"Snapdragon 8s Gen 3",cameraText:"50 MP triple camera",displayText:"144 Hz pOLED"},
+  {name:"Moto G85 5G",brand:"Motorola",price:17999,processor:6,camera:7,battery:5000,display:8,storage:"8 GB / 128 GB",chip:"Snapdragon 6s Gen 3",cameraText:"50 MP OIS",displayText:"120 Hz pOLED"},
+  {name:"Moto G64 5G",brand:"Motorola",price:14999,processor:6,camera:6,battery:6000,display:7,storage:"8 GB / 128 GB",chip:"Dimensity 7025",cameraText:"50 MP OIS",displayText:"120 Hz LCD"},
+  {name:"Infinix GT 30 Pro",brand:"Infinix",price:24999,processor:9,camera:7,battery:5500,display:9,storage:"8 GB / 256 GB",chip:"Dimensity 8350 Ultimate",cameraText:"108 MP",displayText:"144 Hz AMOLED"},
+  {name:"Infinix Zero 40 5G",brand:"Infinix",price:27999,processor:8,camera:8,battery:5000,display:9,storage:"12 GB / 256 GB",chip:"Dimensity 8200 Ultimate",cameraText:"108 MP OIS",displayText:"144 Hz AMOLED"},
+  {name:"Infinix Note 50 Pro+ 5G",brand:"Infinix",price:32999,processor:9,camera:8,battery:5200,display:9,storage:"12 GB / 256 GB",chip:"Dimensity 8350 Ultimate",cameraText:"50 MP triple camera",displayText:"144 Hz AMOLED"},
+  {name:"Tecno Camon 40 Premier 5G",brand:"Tecno",price:34999,processor:9,camera:9,battery:5100,display:9,storage:"12 GB / 256 GB",chip:"Dimensity 8350 Ultimate",cameraText:"50 MP triple camera",displayText:"144 Hz AMOLED"},
+  {name:"Tecno Pova 7 Ultra 5G",brand:"Tecno",price:22999,processor:8,camera:7,battery:6000,display:9,storage:"8 GB / 256 GB",chip:"Dimensity 8400",cameraText:"108 MP",displayText:"144 Hz AMOLED"},
+  {name:"Lava Agni 3 5G",brand:"Lava",price:20999,processor:7,camera:8,battery:5000,display:8,storage:"8 GB / 128 GB",chip:"Dimensity 7300X",cameraText:"50 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"Lava Blaze X 5G",brand:"Lava",price:14999,processor:6,camera:7,battery:5000,display:8,storage:"6 GB / 128 GB",chip:"Dimensity 6300",cameraText:"64 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"HONOR 200 Pro",brand:"Honor",price:57999,processor:9,camera:10,battery:5200,display:9,storage:"12 GB / 512 GB",chip:"Snapdragon 8s Gen 3",cameraText:"50 MP triple portrait camera",displayText:"120 Hz AMOLED"},
+  {name:"HONOR 200",brand:"Honor",price:39999,processor:8,camera:9,battery:5200,display:9,storage:"8 GB / 256 GB",chip:"Snapdragon 7 Gen 3",cameraText:"50 MP triple camera",displayText:"120 Hz AMOLED"},
+  {name:"HONOR X9c 5G",brand:"Honor",price:21999,processor:7,camera:7,battery:6600,display:8,storage:"8 GB / 256 GB",chip:"Snapdragon 6 Gen 1",cameraText:"108 MP OIS",displayText:"120 Hz AMOLED"},
+  {name:"ASUS ROG Phone 8 Pro",brand:"Asus",price:94999,processor:10,camera:8,battery:5500,display:10,storage:"16 GB / 512 GB",chip:"Snapdragon 8 Gen 3",cameraText:"50 MP triple camera",displayText:"165 Hz AMOLED"},
+  {name:"ASUS ROG Phone 7",brand:"Asus",price:74999,processor:10,camera:8,battery:6000,display:9,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Gen 2",cameraText:"50 MP triple camera",displayText:"165 Hz AMOLED"},
+  {name:"Sony Xperia 1 V",brand:"Sony",price:139999,processor:9,camera:10,battery:5000,display:10,storage:"12 GB / 256 GB",chip:"Snapdragon 8 Gen 2",cameraText:"ZEISS 48 MP triple camera",displayText:"120 Hz OLED"},
+  {name:"Nokia G42 5G",brand:"Nokia",price:12999,processor:4,camera:5,battery:5000,display:6,storage:"6 GB / 128 GB",chip:"Snapdragon 480+",cameraText:"50 MP triple camera",displayText:"90 Hz LCD"},
+  {name:"Nokia X30 5G",brand:"Nokia",price:36999,processor:6,camera:7,battery:4200,display:8,storage:"8 GB / 256 GB",chip:"Snapdragon 695",cameraText:"50 MP OIS",displayText:"90 Hz AMOLED"},
+  {name:"Huawei Pura 70 Ultra",brand:"Huawei",price:139999,processor:9,camera:10,battery:5200,display:10,storage:"16 GB / 512 GB",chip:"Kirin 9010",cameraText:"50 MP retractable camera",displayText:"120 Hz LTPO OLED"},
+  {name:"HTC U23 Pro",brand:"HTC",price:45999,processor:6,camera:7,battery:4600,display:8,storage:"12 GB / 256 GB",chip:"Snapdragon 7 Gen 1",cameraText:"108 MP OIS",displayText:"120 Hz OLED"},
+  {name:"LG V60 ThinQ",brand:"LG",price:54999,processor:7,camera:9,battery:5000,display:8,storage:"8 GB / 128 GB",chip:"Snapdragon 865",cameraText:"64 MP triple camera",displayText:"60 Hz P-OLED"},
+  {name:"Lenovo Legion Phone Duel",brand:"Lenovo",price:49999,processor:8,camera:6,battery:5000,display:8,storage:"12 GB / 256 GB",chip:"Snapdragon 865+",cameraText:"64 MP dual camera",displayText:"144 Hz AMOLED"},
+  {name:"Micromax IN Note 2",brand:"Micromax",price:13999,processor:5,camera:6,battery:5000,display:7,storage:"4 GB / 64 GB",chip:"Helio G95",cameraText:"48 MP quad camera",displayText:"60 Hz AMOLED"},
+  {name:"JioPhone Next",brand:"Jio",price:6499,processor:2,camera:2,battery:3500,display:3,storage:"2 GB / 32 GB",chip:"Snapdragon 215",cameraText:"13 MP",displayText:"60 Hz LCD"},
+  {name:"vivo V80 5G",brand:"Vivo",price:62999,processor:9,camera:9,battery:6500,display:10,storage:"12 GB / 256 GB",chip:"Dimensity 9500",cameraText:"50 MP triple camera",displayText:"120 Hz AMOLED"},
+  {name:"Samsung Galaxy F70 5G",brand:"Samsung",price:17999,processor:6,camera:7,battery:5000,display:8,storage:"4 GB / 128 GB",chip:"Exynos 1330",cameraText:"50 MP triple camera",displayText:"120 Hz Super AMOLED"},
+  {name:"OPPO Find X10",brand:"OPPO",price:139999,processor:10,camera:10,battery:8000,display:10,storage:"12 GB / 256 GB",chip:"Dimensity 9600M",cameraText:"200 MP quad camera",displayText:"120 Hz AMOLED"},
+  {name:"OPPO Find X10 Pro Max",brand:"OPPO",price:199999,processor:10,camera:10,battery:8000,display:10,storage:"12 GB / 512 GB",chip:"Dimensity 9600 Pro",cameraText:"200 MP triple camera",displayText:"120 Hz AMOLED"},
+  {name:"OPPO F35 Pro 5G",brand:"OPPO",price:45999,processor:8,camera:9,battery:8000,display:9,storage:"8 GB / 256 GB",chip:"Dimensity 7360 Max",cameraText:"50 MP dual camera",displayText:"120 Hz AMOLED"},
+  {name:"vivo S2 FE 5G",brand:"Vivo",price:38999,processor:7,camera:8,battery:10000,display:9,storage:"6 GB / 128 GB",chip:"Dimensity 7300e",cameraText:"50 MP dual camera",displayText:"120 Hz AMOLED"},
+  {name:"vivo T5 5G",brand:"Vivo",price:35949,processor:8,camera:8,battery:7050,display:9,storage:"8 GB / 128 GB",chip:"Dimensity 7500 Turbo",cameraText:"50 MP dual camera",displayText:"120 Hz AMOLED"},
+  {name:"Apple iPhone 18 Pro",brand:"Apple",price:164900,processor:10,camera:10,battery:4288,display:10,storage:"256 GB",chip:"A20 Pro",cameraText:"48 MP triple camera",displayText:"120 Hz ProMotion OLED"},
+  {name:"POCO X8 5G",brand:"POCO",price:27499,processor:8,camera:7,battery:9000,display:9,storage:"6 GB / 128 GB",chip:"Snapdragon 6s Gen 4",cameraText:"50 MP dual camera",displayText:"120 Hz AMOLED"},
+  {name:"Redmi Note 17 Pro 5G",brand:"Redmi",price:36999,processor:8,camera:8,battery:9000,display:9,storage:"8 GB / 128 GB",chip:"Snapdragon 6s Gen 4",cameraText:"50 MP dual camera",displayText:"120 Hz AMOLED"},
+  {name:"Infinix GT 50 Pro 5G",brand:"Infinix",price:69999,processor:9,camera:8,battery:6500,display:9,storage:"12 GB / 256 GB",chip:"Dimensity 8400 Ultimate",cameraText:"50 MP triple camera",displayText:"144 Hz AMOLED"},
+  {name:"Samsung Galaxy A08 4G",brand:"Samsung",price:18499,processor:4,camera:6,battery:6000,display:6,storage:"4 GB / 64 GB",chip:"Helio G99 Plus",cameraText:"50 MP dual camera",displayText:"90 Hz LCD"},
+  {name:"Redmi 17C 5G",brand:"Redmi",price:20999,processor:6,camera:6,battery:6000,display:7,storage:"6 GB / 128 GB",chip:"Dimensity 6300",cameraText:"50 MP dual camera",displayText:"120 Hz LCD"}
+];
+const phoneKeys=new Set();
+for(let i=phones.length-1;i>=0;i--){const k=(phones[i].brand+"|"+phones[i].name).toLowerCase();if(phoneKeys.has(k))phones.splice(i,1);else phoneKeys.add(k);}
+const selected={use:"balanced",priority:"performance",brand:"any",battery:"any"};
+let currentPage=1;
+let keepCurrentPage=false;
+const pageSize=4;
+document.querySelectorAll(".options").forEach(group=>group.addEventListener("click",e=>{const b=e.target.closest("button.choice");if(!b)return;group.querySelectorAll(".choice").forEach(x=>x.classList.remove("active"));b.classList.add("active");selected[group.dataset.group]=b.dataset.value;}));
+const budget=document.getElementById("budget"), budgetLabel=document.getElementById("budgetLabel"), exactBudget=document.getElementById("exactBudget");
+const money=n=>"₹"+n.toLocaleString("en-IN");
+budget.addEventListener("input",()=>{exactBudget.value=budget.value;budgetLabel.textContent=money(+budget.value);});
+exactBudget.addEventListener("input",()=>{const n=Math.max(5000,Math.min(250000,Number(exactBudget.value)||5000));budget.value=n;budgetLabel.textContent=money(n);});
+exactBudget.addEventListener("change",()=>{const n=Math.max(5000,Math.min(250000,Number(exactBudget.value)||5000));exactBudget.value=n;budget.value=n;budgetLabel.textContent=money(n);});
+function recommend(){
+ if(!keepCurrentPage)currentPage=1;
+ keepCurrentPage=false;
+ const cap=Math.max(5000,Math.min(250000,Number(exactBudget.value)||Number(budget.value)));
+ const rules=[];
+ rules.push(`R1: IF price ≤ ${money(cap)}, THEN the phone passes the budget rule.`);
+ if(selected.use==="gaming")rules.push("R2: IF primary use is gaming, THEN give higher weight to processor performance and display.");
+ if(selected.use==="camera"||selected.priority==="camera")rules.push("R3: IF camera is important, THEN give higher weight to camera capability.");
+ if(selected.use==="battery"||selected.priority==="battery"||selected.battery==="long")rules.push("R4: IF battery life is important, THEN favour capacity of 5,000 mAh or more.");
+ if(selected.priority==="display")rules.push("R5: IF display is the top priority, THEN give higher weight to display quality.");
+ if(selected.priority==="value")rules.push("R6: IF value is the top priority, THEN reward lower price relative to the budget.");
+ if(selected.brand!=="any")rules.push(`R7: IF preferred brand is ${selected.brand}, THEN favour that brand.`);
+ const ranked=phones.filter(p=>p.price<=cap&&(selected.brand==="any"||p.brand===selected.brand||(selected.brand==="Xiaomi"&&p.brand==="Redmi"))&&(selected.battery!=="long"||p.battery>=5000)).map(p=>{
+  let score=0,why=[];
+  const weights={processor: selected.use==="gaming"?5:selected.priority==="performance"?4:2,camera:selected.use==="camera"||selected.priority==="camera"?5:2,battery:selected.use==="battery"||selected.priority==="battery"?5:2,display:selected.priority==="display"?5:2};
+  if(selected.use==="work"){weights.processor=3;weights.display=3;}
+  score+=p.processor*weights.processor+p.camera*weights.camera+(p.battery>=5000?10:5)*weights.battery/5+p.display*weights.display;
+  if(selected.priority==="value"){score+=(1-p.price/cap)*30;why.push("stronger price-to-budget value");}
+  if(selected.brand!=="any"&&p.brand===selected.brand){score+=8;why.push("matches your preferred brand");}
+  if(selected.battery==="long"&&p.battery>=5000){score+=8;why.push("meets your long-battery preference");}
+  if(p.price<=cap)why.push("within your budget");
+  if(selected.use==="gaming"&&p.processor>=8)why.push("strong processor for gaming");
+  if((selected.use==="camera"||selected.priority==="camera")&&p.camera>=8)why.push("higher camera score");
+  if((selected.use==="battery"||selected.priority==="battery")&&p.battery>=5000)why.push("large battery capacity");
+  if(selected.priority==="display"&&p.display>=9)why.push("high-quality display");
+  if(selected.use==="work"&&p.processor>=7)why.push("capable for everyday study and work");
+  return {...p,score,why:[...new Set(why)]};
+ }).sort((a,b)=>b.score-a.score);
+ const box=document.getElementById("results");
+ if(!ranked.length){box.innerHTML=`<div class="resulttop"><div><div class="step">Expert system output</div><h2>No matching phone found</h2></div><span class="badge" style="background:#fff1e8;color:#a34b16">NO MATCH</span></div><div class="empty"><div class="emptyicon">🔎</div><strong>Try adjusting your conditions</strong><p>No sample phone meets all selected constraints.<br>Increase your budget or choose another brand/battery option.</p></div>`;return;}
+ const max=ranked[0].score;
+ const totalPages=Math.ceil(ranked.length/pageSize);
+ currentPage=Math.min(currentPage,totalPages);
+ const startIndex=(currentPage-1)*pageSize;
+ const visiblePhones=ranked.slice(startIndex,startIndex+pageSize);
+ box.innerHTML=`<div class="resulttop"><div><div class="step">Expert system output</div><h2>All matching phones</h2></div><span class="badge">${ranked.length} MATCH${ranked.length>1?"ES":""} FOUND</span></div>
+ ${visiblePhones.map((p,index)=>{const i=startIndex+index;return `<article class="phonecard"><div class="phonehead"><div><div class="rank">MATCH #${i+1} · ${p.brand}</div><h3>${p.name}</h3></div><div style="font-size:1.4rem">${i===0?"🏆":i===1?"🥈":i===2?"🥉":"📱"}</div></div><div class="price">${money(p.price)}</div><div class="scoreline"><span style="width:${Math.max(12,p.score/max*100)}%"></span></div><div class="scoretext">Relative match score: ${Math.round(p.score/max*100)} / 100</div><div class="specs"><div class="spec"><small>Processor</small><b>${p.chip}</b></div><div class="spec"><small>Camera</small><b>${p.cameraText}</b></div><div class="spec"><small>Battery</small><b>${p.battery.toLocaleString("en-IN")} mAh</b></div><div class="spec"><small>Display</small><b>${p.displayText}</b></div><div class="spec"><small>Memory</small><b>${p.storage}</b></div><div class="spec"><small>Price</small><b>${money(p.price)}</b></div></div><p class="why"><b>Why recommended:</b> ${p.why.join("; ")||"Fits your selected budget and preference filters."}.</p></article>`;}).join("")}
+ <div class="pagination"><button class="pagebtn" id="prevPage" ${currentPage===1?"disabled":""}>← Previous</button><span class="pageinfo">Page ${currentPage} of ${totalPages} · Showing ${startIndex+1}–${Math.min(startIndex+pageSize,ranked.length)} of ${ranked.length}</span><button class="pagebtn" id="nextPage" ${currentPage===totalPages?"disabled":""}>Next →</button></div>
+ <div class="reasoning"><h3>🧾 Rule engine explanation</h3><ul>${rules.map(r=>`<li>${r}</li>`).join("")}<li>Inference: eligible phones are scored using the selected priorities and sorted from highest to lowest.</li></ul></div>`;
+ const prev=document.getElementById("prevPage");
+ const next=document.getElementById("nextPage");
+ if(prev)prev.addEventListener("click",()=>{currentPage--;recommendPageOnly();});
+ if(next)next.addEventListener("click",()=>{currentPage++;recommendPageOnly();});
+ function recommendPageOnly(){
+   keepCurrentPage=true;
+   recommend();
+ }
+}
+
+// Searchable catalogue: includes the recommendation database and older model entries.
+const catalogSearch=document.getElementById("phoneSearch");
+const catalogResults=document.getElementById("catalogResults");
+const catalogBrands=document.getElementById("catalogBrands");
+const catalogCount=document.getElementById("catalogCount");
+const catalogSort=document.getElementById("catalogSort");
+let catalogBrand="any", catalogPage=1;
+const catalogPageSize=12;
+const knownBrands=["any",...new Set(phones.map(p=>p.brand).sort())];
+catalogBrands.innerHTML=knownBrands.map(b=>`<button type="button" class="choice ${b==="any"?"active":""}" data-cbrand="${b}">${b==="any"?"All brands":b}</button>`).join("");
+catalogBrands.addEventListener("click",e=>{
+ const btn=e.target.closest("[data-cbrand]"); if(!btn)return;
+ catalogBrand=btn.dataset.cbrand; catalogPage=1;
+ catalogBrands.querySelectorAll(".choice").forEach(x=>x.classList.toggle("active",x===btn));
+ renderCatalogue();
+});
+function renderCatalogue(){
+ const q=(catalogSearch.value||"").trim().toLowerCase();
+ let list=phones.filter(p=>(catalogBrand==="any"||p.brand===catalogBrand)&&
+   [p.name,p.brand,p.chip,p.cameraText,p.displayText,p.storage].join(" ").toLowerCase().includes(q));
+ const sort=catalogSort.value;
+ if(sort==="priceLow")list.sort((a,b)=>a.price-b.price);
+ else if(sort==="priceHigh")list.sort((a,b)=>b.price-a.price);
+ else if(sort==="newest")list=list.slice().reverse();
+ else list.sort((a,b)=>a.name.localeCompare(b.name));
+ const pages=Math.max(1,Math.ceil(list.length/catalogPageSize));
+ catalogPage=Math.min(catalogPage,pages);
+ const start=(catalogPage-1)*catalogPageSize;
+ const shown=list.slice(start,start+catalogPageSize);
+ catalogCount.textContent=`${list.length} phones found · indicative reference prices`;
+ catalogResults.innerHTML=shown.length?shown.map(p=>`<article class="catalog-card">
+   <h3>${p.name}</h3><p>${p.brand} · ${p.chip}</p>
+   <div class="catalog-price">${money(p.price)} <span style="font-size:.7rem;color:var(--muted);font-weight:500">indicative</span></div>
+   <p>${p.storage} · ${p.battery.toLocaleString("en-IN")} mAh</p>
+   <p>${p.cameraText} · ${p.displayText}</p>
+  </article>`).join(""):`<p>No phones match your search. Try a different model or brand.</p>`;
+ document.getElementById("catalogPage").textContent=`Page ${catalogPage} of ${pages}`;
+ document.getElementById("catalogPrev").disabled=catalogPage===1;
+ document.getElementById("catalogNext").disabled=catalogPage===pages;
+}
+catalogSearch.addEventListener("input",()=>{catalogPage=1;renderCatalogue();});
+catalogSort.addEventListener("change",()=>{catalogPage=1;renderCatalogue();});
+document.getElementById("catalogPrev").addEventListener("click",()=>{if(catalogPage>1){catalogPage--;renderCatalogue();}});
+document.getElementById("catalogNext").addEventListener("click",()=>{catalogPage++;renderCatalogue();});
+renderCatalogue();
+
+document.getElementById("recommend").addEventListener("click",recommend);
+</script>
+</body>
+</html>
